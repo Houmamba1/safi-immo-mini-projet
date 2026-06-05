@@ -1,0 +1,205 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+:root {
+  --primary-color: #5b85aa;
+  --border-radius: 10px;
+}
+
+* {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+.container {
+  min-height: 100vh;
+  height: auto;
+  width: 100%;
+  background: linear-gradient(-45deg, #5b85aa, #e6e0d4, #6b8eb4, #f8f5f0);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.form-box {
+  width: 90% ;
+  max-width: 450px;
+  background-color: white;
+  padding: 50px 60px 70px;
+  text-align: center;
+  border-radius: var(--border-radius);
+}
+
+.form-box h1 {
+  font-size: 30px;
+  margin-bottom: 60px;
+  color: #5b85aa;
+  position: relative;
+}
+
+.form-box h1::after {
+  content: "";
+  width: 30px;
+  height: 4px;
+  border-radius: 3px;
+  background: #5b85aa;
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.input-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-field label {
+  font-size: 13px;
+  color: #555;
+    text-align: left;  
+    margin: 5px 5px;
+}
+
+.input-field.error input {
+  border: 1px solid red ;
+  border-radius: 30px;
+  background-color: #fff0f0;
+  transition:
+    border 0.3s ease,
+    background-color 0.3s ease;
+}
+.input-field.error label {
+  color: #e74c3c;
+}
+
+.input-field input {
+  border-radius: 30px;
+}
+
+.input-field.hidden {
+  max-height: 0;
+  opacity: 0;
+  margin: 0;
+  /* Collapse margin to prevent gaps */
+}
+
+input {
+  width: 100% ;
+  background: #f8f5f0;
+  border: 0;
+  outline: 0;
+  padding: 18px 15px ;
+  color: #555;
+}
+
+form p {
+  text-align: left;
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+form p a {
+  text-decoration: none;
+  color: #5b85aa;
+}
+
+.btn-field {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  /* Added spacing from the inputs */
+}
+
+.btn-field button {
+  flex-basis: 48%;
+  background: #5b85aa;
+  color: #fff;
+  height: 40px;
+  border-radius: 20px;
+  border: 0;
+  outline: 0;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-field button.disable {
+  background: #eaeaea;
+  color: #555;
+}
+
+
+/* Footer Submit Button */
+.form-footer {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.submit-btn {
+  background-color: var(--primary-color) !important;
+  color: white;
+  border: none;
+  padding: 15px 60px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(86, 124, 166, 0.4);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  width: 100%;
+  
+}
+
+@media (min-width: 768px) {
+  .submit-btn {
+    width: auto;
+    min-width: 300px;
+  }
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(86, 124, 166, 0.5);
+  background-color: #4b6d94; /* Slightly darker on hover */
+}
+
+.submit-btn:active {
+  transform: translateY(1px);
+}
+
+.submit-btn.disable {
+  background-color: #eaeaea !important;
+  color: #555;
+  box-shadow: none;
+  cursor: default;
+  transform: none;
+}
+
+/* style de message de verification de success ou d'echo */
+.success {
+    color: #155724;
+    background: #d4edda;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+
+.error {
+    color: #721c24;
+    background: #f8d7da;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    
+}

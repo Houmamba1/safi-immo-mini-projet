@@ -1,0 +1,431 @@
+:root {
+  --primary-color: #567ca6; /* Slate Blue */
+  --input-bg-color: #f7f5f2; /* Light Beige/Cream */
+  --text-color: #333;
+  --error-color: #e74c3c;
+  --border-radius: 30px; /* Pill shape */
+  --spacing: 20px;
+  --font-family: "Poppins", sans-serif;
+  --header-height: 3.5rem;
+  --body-color: hsl(24, 48%, 61%);
+  --title-color: hsl(353, 48%, 12%);
+  --second-font: "Carter One", system-ui;
+  --z-fixed: 100;
+  --title-color: hsl(353, 48%, 12%);
+  --first-color: hsl(353, 93%, 50%);
+}
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  color: var(--text-color);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+/*css_ID*/
+#rentPriceGroup,
+#salePriceGroup {
+  display: none;
+}
+
+
+/* Container */
+.container {
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  background-color: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 800px;
+}
+
+.page-title {
+  text-align: center;
+  margin-bottom: 30px;
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+/* Form Sections */
+.form-section {
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #444;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+  display: inline-block;
+}
+
+.divider {
+  border: 0;
+  height: 1px;
+  background: #eee;
+  margin: 30px 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/*=============== HEADER & NAV (Mobile First) ===============*/
+.header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  background-color: white;
+  z-index: var(--z-fixed);
+  transition: box-shadow .4s;
+}
+
+ul{
+ list-style: none;
+}
+
+a{
+  text-decoration: none !important;
+}
+.nav {
+  position: relative;
+  height: var(--header-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav__logo {
+  display: inline-flex;
+  align-items: center;
+  column-gap: .25rem;
+  font-size: 20px;
+  font-family: var(--second-font);
+  color: var(--title-color);
+}
+
+.nav__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #5b85aa;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.nav__logo i {
+  width: 32px;
+  height: 32px;
+  stroke-width: 2.5;
+}
+
+.nav__Toggle,
+.nav__close {
+  display: flex;
+  font-size: 1.5rem;
+  color: var(--title-color);
+  cursor: pointer;
+}
+
+/* Navigation for mobile devices (Max-width 1150px) */
+@media screen and (max-width: 1150px) {
+  .nav__menu {
+    position: fixed;
+    top: -120%;
+    left: 0;
+    background-color: var(--input-bg-color);
+    width: 100%;
+    padding-block: 4.5rem 3.5rem;
+    box-shadow: 0 4px 16px hsla(353, 100%, 8%, .1);
+    transition: top .4s;
+  }
+}
+
+.nav__list {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  row-gap: 2rem;
+}
+
+.nav__link {
+  position: relative !important;
+  color: var(--primary-color) !important;
+  font-family: var(--second-font) !important;
+}
+
+.nav__link::after {
+  content: '';
+  width: 100%;
+  height: 3px;
+  background-color: var(--primary-color);
+  position: absolute;
+  left: 0;
+  bottom: -.5rem;
+  transition: width .4s;
+}
+
+.nav__link:hover::after {
+  width: 60%;
+}
+
+.nav__close {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+}
+
+/* Show menu (Class ajoutée par JS) */
+.show--menu {
+  top: 0;
+}
+
+/* Shadow header (Class ajoutée par JS au scroll) */
+.shadow--header {
+  box-shadow: 0 4px 16px hsla(353, 100%, 8%, .1);
+}
+
+/* Active link (Class ajoutée par JS au scroll) */
+.active-link::after {
+  width: 60%;
+}
+/* Style pour les bordures rouges */
+.is-invalid {
+    border: 2px solid #dc3545 !important;
+    background-color: #fff8f8;
+}
+
+/*=============== DESKTOP (Large Devices > 1150px) ===============*/
+@media screen and (min-width: 1150px) {
+  .nav {
+    height: calc(var(--header-height) + 2rem);
+    padding: 0 40px;
+  }
+
+  /* Cache le bouton toggle et close sur grand écran */
+  .nav__Toggle,
+  .nav__close {
+    display: none;
+  }
+
+  /* Passe le menu en ligne horizontale */
+  .nav__list {
+    flex-direction: row;
+    column-gap: 4rem;
+  }
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+label {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #555;
+}
+
+.required {
+  color: red;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+select,
+textarea {
+  background-color: var(--input-bg-color);
+  border: 1px solid transparent; /* No harsh borders initially */
+  padding: 12px 20px;
+  border-radius: var(--border-radius);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  outline: none;
+  width: 100%;
+}
+
+textarea {
+  border-radius: 20px; /* Slightly less rounded for large text area */
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  box-shadow: 0 0 0 3px rgba(86, 124, 166, 0.2);
+  border-color: var(--primary-color);
+  background-color: white;
+}
+/* Style pour le champ disponibilité (#availability)*/
+#availability {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+  width: 100%;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+/* Au focus (quand l'utilisateur clique pour choisir une date) */
+#availability:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+  outline: none;
+}
+
+/* Placeholder pour donner un indice */
+#availability::placeholder {
+  color: #999;
+  font-style: italic;
+}
+
+/* Validation Styles */
+input.error {
+  border-color: var(--error-color);
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+.error-msg {
+  color: var(--error-color);
+  font-size: 0.8rem;
+  margin-top: 5px;
+  margin-left: 10px;
+  display: none; /* Hidden by default */
+}
+
+.form-group.has-error .error-msg {
+  display: block;
+}
+
+/* Photo Upload */
+.photo-upload-area {
+  border: 2px dashed var(--primary-color);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  background-color: rgba(86, 124, 166, 0.05);
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.photo-upload-area:hover {
+  background-color: rgba(86, 124, 166, 0.1);
+}
+
+.upload-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: var(--primary-color);
+}
+
+.photo-upload-area p {
+  color: #666;
+  margin: 0;
+}
+
+.photo-upload-area .sub-text {
+  font-size: 0.8rem;
+  color: #999;
+}
+
+/* Amenities Grid */
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 15px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #555;
+  background-color: var(--input-bg-color);
+  padding: 10px 15px;
+  border-radius: var(--border-radius);
+  transition: background-color 0.2s;
+}
+
+.checkbox-label:hover {
+  background-color: #ebe8e4;
+}
+
+.checkbox-label input {
+  margin-right: 10px;
+  accent-color: var(--primary-color);
+  width: 16px;
+  height: 16px;
+}
+
+/* Footer Submit Button */
+.form-footer {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.submit-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 15px 60px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(86, 124, 166, 0.4);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .submit-btn {
+    width: auto;
+    min-width: 300px;
+  }
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(86, 124, 166, 0.5);
+  background-color: #4b6d94; /* Slightly darker on hover */
+}
+
+.submit-btn:active {
+  transform: translateY(1px);
+}
